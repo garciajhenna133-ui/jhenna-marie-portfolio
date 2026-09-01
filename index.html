@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhenna Marie Garcia | Interactive Portfolio</title>
+    <link rel="icon" href="JHENNA.png" type="image/png">
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #050104;
+            --primary-pink: #ff2a75;
+            --glow-pink: #ff5294;
+            --ruby-red: #c2185b;
+            --card-bg: rgba(20, 6, 14, 0.85);
+            --card-border: rgba(255, 42, 117, 0.35);
+            --glow: 0 0 25px rgba(255, 42, 117, 0.5);
+            --text-color: #ffffff;
+            --text-muted: #d8c2cc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            scroll-padding-top: 80px; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+            width: 100%;
+        }
+
+        /* Animated Grid & Glow Orbs */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(to right, rgba(255, 42, 117, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 42, 117, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .orb-1 { width: clamp(250px, 40vw, 500px); height: clamp(250px, 40vw, 500px); background: rgba(255, 42, 117, 0.2); top: -100px; left: -100px; }
+        .orb-2 { width: clamp(200px, 35vw, 450px); height: clamp(200px, 35vw, 450px); background: rgba(136, 14, 79, 0.3); bottom: -100px; right: -100px; animation-delay: -6s; }
+
+        @keyframes floatOrb {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(30px, -30px); }
+            100% { transform: scale(0.95) translate(-30px, 30px); }
+        }
+
+        /* FIXED STICKY NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 2, 7, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 14px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-logo span { color: var(--primary-pink); }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active-link {
+            color: var(--glow-pink);
+            text-shadow: 0 0 8px rgba(255, 42, 117, 0.6);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* BACK TO TOP BUTTON */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background: var(--ruby-red);
+            color: #fff;
+            border: 1px solid var(--glow-pink);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--glow);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: var(--primary-pink);
+        }
+
+        /* SECTION LAYOUTS */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px 0;
+            width: 100%;
+        }
+
+        section {
+            padding: clamp(50px, 8vw, 90px) 0;
+            border-bottom: 1px solid rgba(255, 42, 117, 0.1);
+        }
+
+        .section-title {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 15px rgba(255, 42, 117, 0.4);
+        }
+
+        /* SCROLL ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HERO HEADER */
+        .hero {
+            text-align: center;
+            padding: clamp(30px, 6vw, 60px) 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-frame {
+            width: clamp(160px, 22vw, 200px);
+            height: clamp(230px, 30vw, 300px);
+            margin-bottom: 25px;
+            border-radius: 24px;
+            padding: 4px;
+            background: linear-gradient(135deg, #ff85b3, var(--primary-pink), #4a0018);
+            box-shadow: 0 0 40px rgba(255, 42, 117, 0.5);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .profile-frame:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 0 60px rgba(255, 42, 117, 0.8);
+        }
+
+        .profile-img {
+            width: 100%; height: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 42, 117, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--glow-pink);
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            margin-bottom: 15px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            max-width: 650px;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .scroll-indicator {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--primary-pink);
+            font-size: 0.85rem;
+            text-decoration: none;
+            gap: 8px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* GRID SYSTEM WITH MEDIA RESPONSIVENESS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .grid-4 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 15px; 
+        }
+
+        .about-card, .highlight-box, .skill-box, .project-card, .contact-box, .feedback-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--card-border);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .about-card { padding: clamp(20px, 4vw, 35px); }
+        .about-bullets { position: relative; padding-left: 20px; border-left: 2px dashed var(--primary-pink); }
+        .bullet-item { position: relative; margin-bottom: 20px; color: var(--text-muted); font-size: clamp(0.88rem, 1.8vw, 0.95rem); }
+        .bullet-item:last-child { margin-bottom: 0; }
+        .bullet-item::before {
+            content: ""; position: absolute; left: -27px; top: 7px;
+            width: 12px; height: 12px; background: var(--primary-pink);
+            border-radius: 50%; box-shadow: 0 0 10px var(--primary-pink);
+        }
+
+        .highlight-box { padding: 20px 22px; margin-bottom: 18px; display: flex; align-items: center; gap: 15px; }
+        .highlight-box:hover { border-color: var(--glow-pink); transform: translateX(6px); }
+        .num-badge { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; color: var(--primary-pink); }
+
+        /* SKILLS */
+        .skill-box { padding: 22px 15px; text-align: center; }
+        .skill-box:hover { transform: translateY(-5px); border-color: var(--glow-pink); }
+        .skill-box h4 { font-size: 1rem; color: #fff; margin-bottom: 15px; }
+        .skill-icons-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .icon-badge { display: flex; flex-direction: column; align-items: center; font-size: 0.8rem; color: var(--text-muted); }
+        .icon-badge i { font-size: 2rem; margin-bottom: 6px; }
+        .pill-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+        .pill { background: rgba(255, 42, 117, 0.15); border: 1px solid var(--primary-pink); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; }
+
+        /* PROJECTS UI */
+        .project-card { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+        .project-card:hover { border-color: var(--glow-pink); transform: translateY(-4px); }
+        .project-header { text-align: center; font-weight: 600; font-size: 1.05rem; color: #fff; margin-bottom: 6px; }
+        .project-badge { align-self: center; background: rgba(216, 27, 96, 0.25); border: 1px solid var(--ruby-red); color: #ff75a0; font-size: 0.72rem; font-weight: 600; padding: 4px 12px; border-radius: 15px; margin-bottom: 15px; text-transform: uppercase; }
+
+        .btn-app {
+            background: linear-gradient(135deg, var(--ruby-red), var(--primary-pink));
+            color: #fff; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.82rem; transition: all 0.3s ease;
+        }
+        .btn-app:hover { box-shadow: var(--glow); transform: translateY(-2px); }
+        .btn-code { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--card-border); color: #fff; }
+
+        .terminal-window {
+            background: #000000; border: 1px solid rgba(255, 42, 117, 0.4); border-radius: 10px; padding: 12px; font-family: 'Fira Code', monospace; font-size: 0.82rem; color: #00ff66; min-height: 180px; max-height: 220px; overflow-y: auto; margin-top: 10px; white-space: pre-wrap;
+        }
+        .terminal-input-group { display: flex; gap: 8px; margin-top: 10px; }
+        .terminal-input { flex: 1; background: #080105; border: 1px solid rgba(255, 42, 117, 0.3); color: #fff; font-family: 'Fira Code', monospace; padding: 8px 10px; border-radius: 6px; outline: none; font-size: 0.8rem; }
+        .app-input { width: 100%; background: #080105; border: 1px solid rgba(255, 42, 117, 0.3); color: #fff; padding: 10px; border-radius: 8px; outline: none; font-size: 0.85rem; margin-bottom: 12px; }
+
+        /* CONTACT CARDS */
+        .contact-box { padding: 20px 10px; text-align: center; text-decoration: none; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .contact-box:hover { background: var(--ruby-red); border-color: var(--glow-pink); box-shadow: var(--glow); transform: translateY(-4px); }
+        .contact-icon-circle { width: 48px; height: 48px; background: rgba(255, 42, 117, 0.2); border: 1px solid var(--primary-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; transition: 0.3s; }
+        .contact-box:hover .contact-icon-circle { background: #fff; }
+        .contact-box:hover .contact-icon-circle i { color: var(--ruby-red); }
+        .contact-box i { font-size: 1.3rem; color: #fff; }
+        .contact-box strong { font-size: 0.78rem; word-break: break-all; font-weight: 500; }
+
+        /* FEEDBACK SECTION */
+        .feedback-card { padding: clamp(20px, 4vw, 30px); }
+        .star-rating { display: flex; gap: 6px; font-size: 1.4rem; color: #444; margin-bottom: 15px; cursor: pointer; }
+        .star-rating i.active { color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.6); }
+        .feedback-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .feedback-item { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 42, 117, 0.2); border-radius: 12px; padding: 12px 15px; }
+        .feedback-header { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.85rem; }
+        .feedback-name { font-weight: 600; color: var(--glow-pink); }
+        .feedback-stars { color: #ffd700; font-size: 0.75rem; }
+        .feedback-text { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* MODAL CODE VIEW */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
+        .modal-container { background: rgba(18, 4, 12, 0.95); border: 1.5px solid var(--primary-pink); border-radius: 18px; width: 100%; max-width: 850px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: var(--glow); overflow: hidden; }
+        .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; background: rgba(255, 42, 117, 0.1); gap: 10px; flex-wrap: wrap; }
+        .modal-title { font-weight: 600; font-size: 1rem; color: #fff; }
+        .modal-close { background: none; border: none; color: var(--primary-pink); font-size: 1.4rem; cursor: pointer; }
+        .modal-body { padding: 15px; overflow-y: auto; font-family: 'Fira Code', monospace; font-size: 0.82rem; color: #00ff66; background: #050003; white-space: pre-wrap; word-break: break-all; }
+
+        .code-select {
+            background: #080105;
+            color: #fff;
+            border: 1px solid var(--primary-pink);
+            padding: 6px 12px;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE DESIGN ADJUSTMENTS */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                right: -100%;
+                width: 220px;
+                height: calc(100vh - 60px);
+                background: rgba(10, 2, 7, 0.98);
+                backdrop-filter: blur(20px);
+                border-left: 1px solid var(--card-border);
+                flex-direction: column;
+                padding: 30px 20px;
+                gap: 20px;
+                transition: 0.3s ease-in-out;
+            }
+
+            .nav-links.mobile-active {
+                right: 0;
+            }
+
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); } 
+            .contact-box { padding: 15px 8px; }
+            .contact-box strong { font-size: 0.72rem; }
+        }
+
+        @media (max-width: 480px) {
+            .grid-4 { grid-template-columns: 1fr; } 
+        }
+
+        footer { text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 30px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- STICKY NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Jhenna <span>Garcia</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#highlights" onclick="closeMenu()">Highlights</a></li>
+                <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+                <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+                <li><a href="#contacts" onclick="closeMenu()">Contacts</a></li>
+                <li><a href="#feedback" onclick="closeMenu()">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <div class="container">
+        <!-- HERO SECTION -->
+        <header class="hero">
+            <div class="profile-frame">
+                <img src="profile.png" alt="Jhenna Marie Garcia" class="profile-img">
+            </div>
+            <h1>Jhenna Marie Garcia</h1>
+            <div class="subtitle">3rd-Year Computer Science Student</div>
+            <p class="hero-desc">Aspiring Developer passionate about mastering core programming concepts and building practical applications step-by-step.</p>
+            <a href="#about" class="scroll-indicator">
+                <span>Scroll Down to Explore</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </header>
+
+        <!-- SECTION 1: ABOUT ME -->
+        <section id="about" class="reveal">
+            <div class="section-title"><i class="fa-solid fa-user"></i> About Me</div>
+            <div class="about-card">
+                <div class="about-bullets">
+                    <div class="bullet-item">
+                        I am <strong>Jhenna Marie Garcia</strong>, a 3rd-year Computer Science student at <strong>Dr. Francisco L. Calingasan Memorial Colleges Foundation Inc. (DFLCMCFI)</strong>. As an aspiring developer, I am passionate about mastering core programming concepts and building practical applications step-by-step.
+                    </div>
+                    <div class="bullet-item"><strong>Age:</strong> 20 years old</div>
+                    <div class="bullet-item"><strong>Birthday:</strong> July 11, 2006</div>
+                    <div class="bullet-item">I strongly believe in continuous learning, hands-on practice, and growth. I am currently honing my coding skills and looking for opportunities to collaborate, learn from experienced developers, and build meaningful projects.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: HIGHLIGHTS -->
+        <section id="highlights" class="reveal">
+            <div class="section-title"><i class="fa-solid fa-star"></i> Highlights</div>
+            <div class="highlight-box">
+                <div class="num-badge">1</div>
+                <div>
+                    <h5 style="color: #fff; font-size: 1rem;">Featured Project:</h5>
+                    <p style="color: var(--text-muted); font-size: 0.88r;">Developed a functional C++ Application focused on core logic, data handling, and problem-solving.</p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <div class="num-badge">2</div>
+                <div>
+                    <h5 style="color: #fff; font-size: 1rem;">Currently Learning:</h5>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;">Front-End Web Development (HTML, CSS, JavaScript) and deepening my understanding of Object-Oriented Programming (OOP).</p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <div class="num-badge">3</div>
+                <div>
+                    <h5 style="color: #fff; font-size: 1rem;">Core Skills:</h5>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;">C++ Programming, Logical Thinking, Problem-Solving, Basic Database Concepts, and Adaptability.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROJECTS -->
+        <section id="projects" class="reveal">
+            <div class="section-title"><i class="fa-solid fa-folder-open"></i> Interactive Projects</div>
+            
+            <div class="grid-2">
+                <!-- 1. Car Rental System -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Car Rental System</div>
+                        <div class="project-badge"><i class="fa-solid fa-terminal"></i> C++ Console App</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runCarRental()" style="flex: 1;"><i class="fa-solid fa-play"></i> Run System</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('car')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="carTerminal">[C++ Terminal Ready - Click 'Run System']</div>
+                    </div>
+                    <div class="terminal-input-group">
+                        <input type="text" id="carInput" class="terminal-input" placeholder="Type choice..." disabled onkeypress="if(event.key==='Enter') sendCarInput()">
+                        <button class="btn-app" id="carSendBtn" onclick="sendCarInput()" disabled>Send</button>
+                    </div>
+                </div>
+
+                <!-- 2. BankAccount Class -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">BankAccount Class</div>
+                        <div class="project-badge"><i class="fa-solid fa-building-columns"></i> OOP Heap Allocation</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runBankAccount()" style="flex: 1;"><i class="fa-solid fa-play"></i> Run Test</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('bankAccount')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="bankTerminal">[C++ Terminal Ready - Click 'Run Test']</div>
+                    </div>
+                </div>
+
+                <!-- 3. Circle Class -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Circle Class</div>
+                        <div class="project-badge"><i class="fa-solid fa-circle-notch"></i> Geometry Calculations</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runCircle()" style="flex: 1;"><i class="fa-solid fa-play"></i> Run Test</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('circle')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="circleTerminal">[C++ Terminal Ready - Click 'Run Test']</div>
+                    </div>
+                </div>
+
+                <!-- 4. Person Class -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Person Class</div>
+                        <div class="project-badge"><i class="fa-solid fa-user-gear"></i> Encapsulation & Methods</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runPerson()" style="flex: 1;"><i class="fa-solid fa-play"></i> Run Test</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('person')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="personTerminal">[C++ Terminal Ready - Click 'Run Test']</div>
+                    </div>
+                </div>
+
+                <!-- 5. Function Overloading -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Function Overloading</div>
+                        <div class="project-badge"><i class="fa-solid fa-layer-group"></i> Polymorphism</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runOverloading()" style="flex: 1;"><i class="fa-solid fa-play"></i> Run Test</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('overloading')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="overloadTerminal">[C++ Terminal Ready - Click 'Run Test']</div>
+                    </div>
+                </div>
+
+                <!-- 6. Binary Search -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Binary Search</div>
+                        <div class="project-badge"><i class="fa-solid fa-magnifying-glass"></i> Searching Algorithm</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runBinarySearch()" style="flex: 1;"><i class="fa-solid fa-play"></i> Search Demo</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('binarySearch')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="binaryTerminal">[C++ Terminal Ready - Click 'Search Demo']</div>
+                    </div>
+                    <div class="terminal-input-group">
+                        <input type="number" id="binaryInput" class="terminal-input" placeholder="Type number to search..." disabled onkeypress="if(event.key==='Enter') sendBinaryInput()">
+                        <button class="btn-app" id="binarySendBtn" onclick="sendBinaryInput()" disabled>Search</button>
+                    </div>
+                </div>
+
+                <!-- 7. Bubble Sort -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Bubble Sort</div>
+                        <div class="project-badge"><i class="fa-solid fa-arrow-down-short-wide"></i> Sorting Algorithm</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runBubbleSort()" style="flex: 1;"><i class="fa-solid fa-play"></i> Sort Demo</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('bubbleSort')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="bubbleTerminal">[C++ Terminal Ready - Click 'Sort Demo']</div>
+                    </div>
+                </div>
+
+                <!-- 8. Selection Sort -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Selection Sort</div>
+                        <div class="project-badge"><i class="fa-solid fa-arrow-down-wide-short"></i> Sorting Algorithm</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runSelectionSort()" style="flex: 1;"><i class="fa-solid fa-play"></i> Sort Demo</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('selectionSort')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="selectionTerminal">[C++ Terminal Ready - Click 'Sort Demo']</div>
+                    </div>
+                </div>
+
+                <!-- 9. Factorial Calculation -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">Factorial Calculation</div>
+                        <div class="project-badge"><i class="fa-solid fa-calculator"></i> Loop Iteration</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                            <button class="btn-app" onclick="runFactorial()" style="flex: 1;"><i class="fa-solid fa-play"></i> Calculate</button>
+                            <button class="btn-app btn-code" onclick="openCodeModal('factorial')" style="flex: 1;"><i class="fa-solid fa-code"></i> Source Code</button>
+                        </div>
+                        <div class="terminal-window" id="factorialTerminal">[C++ Terminal Ready - Click 'Calculate']</div>
+                    </div>
+                    <div class="terminal-input-group">
+                        <input type="number" id="factorialInput" class="terminal-input" placeholder="Type integer..." disabled onkeypress="if(event.key==='Enter') sendFactorialInput()">
+                        <button class="btn-app" id="factorialSendBtn" onclick="sendFactorialInput()" disabled>Calc</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: TECHNICAL SKILLS -->
+        <section id="skills" class="reveal">
+            <div class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</div>
+            <div class="grid-3">
+                <div class="skill-box">
+                    <h4>Programming Languages</h4>
+                    <div class="skill-icons-group">
+                        <div class="icon-badge"><i class="fa-brands fa-c" style="color: #00599C;"></i><span>C++</span></div>
+                        <div class="icon-badge"><i class="fa-brands fa-html5" style="color: #E34F26;"></i><span>HTML5</span></div>
+                        <div class="icon-badge"><i class="fa-brands fa-css3-alt" style="color: #1572B6;"></i><span>CSS3</span></div>
+                        <div class="icon-badge"><i class="fa-brands fa-js" style="color: #F7DF1E;"></i><span>JavaScript</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h4>IDEs & Editors</h4>
+                    <div class="skill-icons-group">
+                        <div class="icon-badge"><i class="fa-solid fa-code" style="color: #007ACC;"></i><span>VS Code</span></div>
+                        <div class="icon-badge"><i class="fa-solid fa-laptop-code" style="color: #28A745;"></i><span>Dev-C++</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h4>Core Knowledge</h4>
+                    <div class="pill-group">
+                        <span class="pill">Logic Building</span>
+                        <span class="pill">OOP Basics</span>
+                        <span class="pill">CS Fundamentals</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CONTACTS -->
+        <section id="contacts" class="reveal">
+            <div class="section-title"><i class="fa-solid fa-address-book"></i> Contacts</div>
+            <div class="grid-4">
+                <a href="tel:09562976539" class="contact-box">
+                    <div class="contact-icon-circle"><i class="fa-solid fa-phone"></i></div>
+                    <strong>09562976539</strong>
+                </a>
+                <a href="mailto:garciajhenna133@gmail.com" class="contact-box">
+                    <div class="contact-icon-circle"><i class="fa-solid fa-envelope"></i></div>
+                    <strong>garciajhenna133@gmail.com</strong>
+                </a>
+                <a href="https://www.facebook.com/jhenna.marie.garcia.2024" target="_blank" class="contact-box">
+                    <div class="contact-icon-circle"><i class="fa-brands fa-facebook"></i></div>
+                    <strong>Jhenna Marie Garcia</strong>
+                </a>
+                <a href="https://www.instagram.com/garciajhennn?igsi=MTZzbXhwbXQ1aWtlOA==" target="_blank" class="contact-box">
+                    <div class="contact-icon-circle"><i class="fa-brands fa-instagram"></i></div>
+                    <strong>@garciajhennn</strong>
+                </a>
+                <a href="https://www.tiktok.com/@_jmdg" target="_blank" class="contact-box">
+                    <div class="contact-icon-circle"><i class="fa-brands fa-tiktok"></i></div>
+                    <strong>@_jmdg</strong>
+                </a>
+                <a href="https://maps.google.com/?q=Camia+Nasugbu+Batangas" target="_blank" class="contact-box">
+                    <div class="contact-icon-circle"><i class="fa-solid fa-location-dot"></i></div>
+                    <strong>CAMIA HOMES NASUGBU BATANGAS</strong>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 6: FEEDBACK & RATING -->
+        <section id="feedback" class="reveal">
+            <div class="feedback-card">
+                <div class="section-title"><i class="fa-solid fa-comments"></i> Leave Feedback & Rate</div>
+                <form onsubmit="submitFeedback(event)">
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <input type="text" id="feedbackName" class="app-input" placeholder="Your Name" style="flex: 1; min-width: 200px;" required>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Rate:</span>
+                            <div class="star-rating" id="starContainer">
+                                <i class="fa-solid fa-star active" onclick="setRating(1)"></i>
+                                <i class="fa-solid fa-star active" onclick="setRating(2)"></i>
+                                <i class="fa-solid fa-star active" onclick="setRating(3)"></i>
+                                <i class="fa-solid fa-star active" onclick="setRating(4)"></i>
+                                <i class="fa-solid fa-star active" onclick="setRating(5)"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea id="feedbackComment" class="app-input" placeholder="Write your feedback or suggestions here..." rows="3" style="resize: vertical;" required></textarea>
+                    <button type="submit" class="btn-app"><i class="fa-solid fa-paper-plane"></i> Submit Feedback</button>
+                </form>
+
+                <div class="feedback-list" id="feedbackList"></div>
+            </div>
+        </section>
+
+        <footer>&copy; 2026 Jhenna Marie Garcia. All Rights Reserved.</footer>
+    </div>
+
+    <!-- CODE VIEW MODAL -->
+    <div id="codeModal" class="modal-overlay" onclick="closeCodeModal(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Source Code Viewer</div>
+                <select id="codeSelector" class="code-select" onchange="changeCodeView(this.value)">
+                    <option value="car">Car Rental System</option>
+                    <option value="bankAccount">BankAccount Class</option>
+                    <option value="circle">Circle Class</option>
+                    <option value="person">Person Class</option>
+                    <option value="overloading">Function Overloading</option>
+                    <option value="binarySearch">Binary Search</option>
+                    <option value="bubbleSort">Bubble Sort</option>
+                    <option value="selectionSort">Selection Sort</option>
+                    <option value="factorial">Factorial</option>
+                </select>
+                <button class="modal-close" onclick="closeCodeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="modalCode"></div>
+        </div>
+    </div>
+
+    <script>
+        /* MOBILE MENU TOGGLE LOGIC */
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('mobile-active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('mobile-active');
+        }
+
+        /* BACK TO TOP & ACTIVE NAVIGATION HIGHLIGHTING */
+        const backToTopBtn = document.getElementById('backToTop');
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(a => {
+                a.classList.remove('active-link');
+                if (a.getAttribute('href') === `#${current}`) {
+                    a.classList.add('active-link');
+                }
+            });
+
+            revealSections();
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function revealSections() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const revealTop = reveals[i].getBoundingClientRect().top;
+                const revealPoint = 80;
+
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        revealSections();
+
+        /* CODE MODALS - EXACT C++ SOURCE CODES */
+        const projectCodes = {
+            car: `// C++ CAR RENTAL SYSTEM\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "=== C++ CAR RENTAL SYSTEM ===" << endl;\n    cout << "1. View Cars | 2. Rent Car | 3. Exit" << endl;\n    return 0;\n}`,
+            
+            bankAccount: `#include <iostream>\nusing namespace std;\n\nclass BankAccount {\nprivate:\n    double balance;\n\npublic:\n    // Constructor\n    BankAccount(double initDeposit) {\n        balance = initDeposit;\n    }\n\n    // Deposit function\n    void deposit(double amount) {\n        balance += amount;\n    }\n\n    // Withdraw function\n    bool withdraw(double amount) {\n        if (amount > balance) {\n            return false; // insufficient funds\n        }\n        balance -= amount;\n        return true;\n    }\n\n    // Get balance\n    double getBalance() {\n        return balance;\n    }\n};\n\nint main() {\n    // Creating two objects on the heap\n    BankAccount* acc1 = new BankAccount(1000.0);\n    BankAccount* acc2 = new BankAccount(700.0);\n\n    // Testing acc1\n    acc1->deposit(250.0);\n    acc1->withdraw(100.0);\n    cout << "Account 1 balance: " << acc1->getBalance() << endl;\n\n    // Testing acc2\n    acc2->deposit(300.0);\n    acc2->withdraw(100.0); // should fail\n    cout << "Account 2 balance: " << acc2->getBalance() << endl;\n\n    // Deallocate memory\n    delete acc1;\n    delete acc2;\n\n    return 0;\n}`,
+            
+            circle: `#include <iostream>\nusing namespace std;\n\nclass Circle {\nprivate:\n    float radius;\n\npublic:\n    // Constructor\n    Circle(float _radius) {\n        radius = _radius;\n    }\n\n    // Set radius\n    void setRadius(int _radius) {\n        radius = _radius;\n    }\n\n    // Get radius\n    float getRadius() {\n        return radius;\n    }\n\n    // Calculate area\n    float getArea() {\n        return 3.14159f * radius * radius;\n    }\n\n    // Calculate circumference\n    float getCircumference() {\n        return 2 * 3.14159f * radius;\n    }\n};\n\nint main() {\n    // Create two objects in stack memory\n    Circle circle1(5.0f);\n    Circle circle2(7.5f);\n\n    // Test all functions\n    cout << "Circle 1 - Radius: " << circle1.getRadius() << endl;\n    cout << "Circle 1 - Area: " << circle1.getArea() << endl;\n    cout << "Circle 1 - Circumference: " << circle1.getCircumference() << endl;\n\n    cout << "Circle 2 - Radius: " << circle2.getRadius() << endl;\n    cout << "Circle 2 - Area: " << circle2.getArea() << endl;\n    cout << "Circle 2 - Circumference: " << circle2.getCircumference() << endl;\n\n    return 0;\n}`,
+
+            person: `#include <iostream>\nusing namespace std;\n\nclass Person{\nprivate:\n    string name;\n    int age;\npublic:\n    void setName(string name){\n        this->name = name;\n    }\n    string getName(){\n        return name;\n    }\n    void setAge(int presentAge) {\n        age = presentAge;\n    }\n    int getAge(){\n        return age;\n    }\n    void sing (string song){\n        cout << "You are singing " << song << "." << endl << endl;\n    }\n};\n\nint main()\n{\n    Person p1, p2, p3;\n    p1.setName("Erika");\n    p1.setAge(8);\n    cout << "Hello " << p1.getName() << "." << endl;\n    cout << "You are " << p1.getAge() << " years old." << endl;\n    p1.sing("Malaya");\n    \n    p2.setName("Juan");\n    p2.setAge(18);\n    cout << "Hello " << p2.getName() << "." << endl;\n    cout << "You are " << p2.getAge() << " years old." << endl;\n    p2.sing("Buwan");\n    \n    p3.setName("Susan");\n    p3.setAge(14);\n    cout << "Hello " << p3.getName() << "." << endl;\n    cout << "You are " << p3.getAge() << " years old." << endl;\n    p3.sing("Stone Cold");\n    return 0;\n}`,
+
+            overloading: `#include <iostream>\n#include <conio.h>\nusing namespace std;\n\nvoid print(int i){\n    cout << "Here is int " << i << endl;\n}\nvoid print(double f) {\n    cout << "Here is float " << f << endl;\n}\nvoid print (char c) {\n    cout << "Here is char " << c << endl;\n}\n\nint main(){\n    print(10);\n    print(10.10);\n    print('7');\n    getch();\n    return 0;\n}`,
+
+            binarySearch: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> arr = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};\n    int left = 0;\n    int right = arr.size() - 1;\n    int number;\n    bool search = false;\n\n    cout << "Enter the number to search for: ";\n    cin >> number;\n\n    while (!search && left <= right) {\n        int middle = left + (right - left) / 2;\n\n        if (number == arr[middle]) {\n            search = true;\n            cout << "Number Found" << endl;\n        } else if (number < arr[middle]) {\n            right = middle - 1;\n        } else {\n            left = middle + 1;\n        }\n    }\n\n    if (!search) {\n        cout << "Number Not found" << endl;\n    }\n\n    return 0;\n}`,
+
+            bubbleSort: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cout << "Enter the number of elements to be sorted: ";\n    cin >> n;\n\n    if (n <= 0) {\n        cout << "Please enter a positive number of elements." << endl;\n        return 1;\n    }\n\n    vector<int> arr(n);\n\n    cout << "Enter the elements: ";\n    for (int i = 0; i < n; ++i) {\n        cin >> arr[i];\n    }\n\n    for (int i = 0; i < n - 1; ++i) {\n        for (int j = 0; j < n - i - 1; ++j) {\n            if (arr[j] > arr[j + 1]) {\n                swap(arr[j], arr[j + 1]);\n            }\n        }\n    }\n\n    cout << "The array elements after sorting are: ";\n    for (int i = 0; i < n; ++i) {\n        cout << arr[i] << (i == n - 1 ? "" : ", ");\n    }\n    cout << endl;\n\n    return 0;\n}`,
+
+            selectionSort: `#include <iostream>\n#include <conio.h>\nusing namespace std;\n\nint main() {\n    int size, arr[50], i, j, temp;\n    cout << "Enter array size: ";\n    cin >> size;\n\n    if (size <= 0 || size > 50) {\n        cout << "Invalid array size. Size must be between 1 and 50." << endl;\n        return 1;\n    }\n\n    cout << "Enter array elements: ";\n    for (i = 0; i < size; i++) {\n        cin >> arr[i];\n    }\n\n    cout << "Sorting array using selection sort...\\n";\n\n    for (i = 0; i < size; i++) {\n        for (j = i + 1; j < size; j++) {\n            if (arr[i] > arr[j]) {\n                temp = arr[i];\n                arr[i] = arr[j];\n                arr[j] = temp;\n            }\n        }\n    }\n\n    cout << "The sorted array is:\\n";\n    for (i = 0; i < size; i++) {\n        cout << arr[i] << " ";\n    }\n    cout << endl;\n\n    getch();\n    return 0;\n}`,
+
+            factorial: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, fact = 1;\n\n    cout << "Enter a positive integer: ";\n    cin >> n;\n\n    if (n < 0) {\n        cout << "Factorial is not defined for negative numbers." << endl;\n    } else {\n        for (int i = 1; i <= n; i++) {\n            fact = fact * i;\n        }\n        cout << "The factorial is: " << fact << endl;\n    }\n    return 0;\n}`
+        };
+
+        function openCodeModal(key) {
+            const selector = document.getElementById('codeSelector');
+            selector.value = key;
+            changeCodeView(key);
+            document.getElementById('codeModal').style.display = 'flex';
+        }
+
+        function changeCodeView(key) {
+            document.getElementById('modalCode').textContent = projectCodes[key] || "// Source code unavailable";
+        }
+
+        function closeCodeModal() {
+            document.getElementById('codeModal').style.display = 'none';
+        }
+
+        /* 1. CAR RENTAL LOGIC */
+        let carStep = 'MENU', carRunning = false;
+        let cars = [{ id: 101, model: "Toyota Vios", rate: 1500, available: true }, { id: 102, model: "Montero", rate: 3500, available: true }];
+
+        function printCarTerminal(text) {
+            const term = document.getElementById('carTerminal');
+            term.innerHTML += text + "\n";
+            term.scrollTop = term.scrollHeight;
+        }
+
+        function runCarRental() {
+            document.getElementById('carTerminal').innerHTML = '';
+            carRunning = true;
+            document.getElementById('carInput').disabled = false;
+            document.getElementById('carSendBtn').disabled = false;
+            printCarTerminal("=== C++ CAR RENTAL SYSTEM ===");
+            showCarMenu();
+        }
+
+        function showCarMenu() {
+            carStep = 'MENU';
+            printCarTerminal("\n1. View Cars | 2. Rent Car | 3. Exit\nEnter Choice [1-3]:");
+        }
+
+        function sendCarInput() {
+            if (!carRunning) return;
+            const input = document.getElementById('carInput');
+            const val = input.value.trim();
+            if (!val) return;
+            printCarTerminal(`> ${val}`);
+            input.value = '';
+
+            if (carStep === 'MENU') {
+                if (val === '1') {
+                    cars.forEach(c => printCarTerminal(`ID:${c.id} ${c.model} [${c.available?'AVAILABLE':'RENTED'}]`));
+                    showCarMenu();
+                } else if (val === '2') {
+                    printCarTerminal("Enter Car ID to Rent (101 or 102):");
+                    carStep = 'RENT';
+                } else if (val === '3') {
+                    printCarTerminal("[Process Terminated]");
+                    document.getElementById('carInput').disabled = true;
+                    document.getElementById('carSendBtn').disabled = true;
+                    carRunning = false;
+                } else { printCarTerminal("Invalid option!"); showCarMenu(); }
+            } else if (carStep === 'RENT') {
+                let car = cars.find(c => c.id === parseInt(val));
+                if (car && car.available) {
+                    car.available = false;
+                    printCarTerminal(`Success! You rented: ${car.model}`);
+                } else { printCarTerminal("Car ID not available or invalid!"); }
+                showCarMenu();
+            }
+        }
+
+        /* 2. BANK ACCOUNT LOGIC */
+        class BankAccount {
+            constructor(initDeposit) {
+                this.balance = initDeposit;
+            }
+            deposit(amount) {
+                this.balance += amount;
+            }
+            withdraw(amount) {
+                if (amount > this.balance) return false;
+                this.balance -= amount;
+                return true;
+            }
+            getBalance() {
+                return this.balance;
+            }
+        }
+
+        function runBankAccount() {
+            const term = document.getElementById('bankTerminal');
+            term.innerHTML = "=== Executing BankAccount C++ Program ===\n\n";
+            
+            let acc1 = new BankAccount(1000.0);
+            let acc2 = new BankAccount(700.0);
+
+            // acc1 tests
+            acc1.deposit(250.0);
+            acc1.withdraw(100.0);
+            term.innerHTML += `Account 1 balance: ${acc1.getBalance()}\n`;
+
+            // acc2 tests
+            acc2.deposit(300.0);
+            let success = acc2.withdraw(1100.0); // should fail or test limit
+            if(!success) term.innerHTML += "(acc2.withdraw(1100.0) failed: Insufficient funds)\n";
+            acc2.withdraw(100.0);
+            term.innerHTML += `Account 2 balance: ${acc2.getBalance()}\n\n`;
+            term.innerHTML += "[Memory Deallocated: delete acc1, delete acc2]\n[Process exited with code 0]";
+        }
+
+        /* 3. CIRCLE LOGIC */
+        class Circle {
+            constructor(_radius) {
+                this.radius = _radius;
+            }
+            setRadius(_radius) {
+                this.radius = _radius;
+            }
+            getRadius() {
+                return this.radius;
+            }
+            getArea() {
+                return 3.14159 * this.radius * this.radius;
+            }
+            getCircumference() {
+                return 2 * 3.14159 * this.radius;
+            }
+        }
+
+        function runCircle() {
+            const term = document.getElementById('circleTerminal');
+            term.innerHTML = "=== Executing Circle C++ Program ===\n\n";
+            
+            let circle1 = new Circle(5.0);
+            let circle2 = new Circle(7.5);
+
+            term.innerHTML += `Circle 1 - Radius: ${circle1.getRadius()}\n`;
+            term.innerHTML += `Circle 1 - Area: ${circle1.getArea().toFixed(4)}\n`;
+            term.innerHTML += `Circle 1 - Circumference: ${circle1.getCircumference().toFixed(4)}\n\n`;
+
+            term.innerHTML += `Circle 2 - Radius: ${circle2.getRadius()}\n`;
+            term.innerHTML += `Circle 2 - Area: ${circle2.getArea().toFixed(4)}\n`;
+            term.innerHTML += `Circle 2 - Circumference: ${circle2.getCircumference().toFixed(4)}\n\n`;
+            term.innerHTML += "[Process exited with code 0]";
+        }
+
+        /* 4. PERSON LOGIC */
+        class Person {
+            constructor() {
+                this.name = "";
+                this.age = 0;
+            }
+            setName(name) { this.name = name; }
+            getName() { return this.name; }
+            setAge(age) { this.age = age; }
+            getAge() { return this.age; }
+            sing(song) { return `You are singing ${song}.\n`; }
+        }
+
+        function runPerson() {
+            const term = document.getElementById('personTerminal');
+            term.innerHTML = "=== Executing Person C++ Program ===\n\n";
+
+            let p1 = new Person(); p1.setName("Erika"); p1.setAge(8);
+            term.innerHTML += `Hello ${p1.getName()}.\nYou are ${p1.getAge()} years old.\n${p1.sing("Malaya")}\n`;
+
+            let p2 = new Person(); p2.setName("Juan"); p2.setAge(18);
+            term.innerHTML += `Hello ${p2.getName()}.\nYou are ${p2.getAge()} years old.\n${p2.sing("Buwan")}\n`;
+
+            let p3 = new Person(); p3.setName("Susan"); p3.setAge(14);
+            term.innerHTML += `Hello ${p3.getName()}.\nYou are ${p3.getAge()} years old.\n${p3.sing("Stone Cold")}\n`;
+            term.innerHTML += "[Process exited with code 0]";
+        }
+
+        /* 5. OVERLOADING LOGIC */
+        function runOverloading() {
+            const term = document.getElementById('overloadTerminal');
+            term.innerHTML = "=== Function Overloading Output ===\n\n";
+            term.innerHTML += "Here is int 10\n";
+            term.innerHTML += "Here is float 10.1\n";
+            term.innerHTML += "Here is char 7\n\n";
+            term.innerHTML += "[getch() executed - Press key to exit]\n[Process exited with code 0]";
+        }
+
+        /* 6. BINARY SEARCH LOGIC */
+        let binaryActive = false;
+        const searchArr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+        function runBinarySearch() {
+            const term = document.getElementById('binaryTerminal');
+            term.innerHTML = `Sorted Array: [${searchArr.join(', ')}]\n\nEnter the number to search for:\n`;
+            document.getElementById('binaryInput').disabled = false;
+            document.getElementById('binarySendBtn').disabled = false;
+            document.getElementById('binaryInput').focus();
+            binaryActive = true;
+        }
+
+        function sendBinaryInput() {
+            if(!binaryActive) return;
+            const input = document.getElementById('binaryInput');
+            const target = parseInt(input.value);
+            const term = document.getElementById('binaryTerminal');
+            if(isNaN(target)) return;
+
+            term.innerHTML += `> ${target}\n`;
+            
+            let left = 0, right = searchArr.length - 1, found = false;
+            while(left <= right) {
+                let mid = Math.floor(left + (right - left) / 2);
+                if(searchArr[mid] === target) {
+                    found = true;
+                    break;
+                } else if(searchArr[mid] < target) {
+                    left = mid + 1;
+                } else {
+                    right = mid - 1;
+                }
+            }
+
+            if(found) {
+                term.innerHTML += "Result: Number Found\n\n";
+            } else {
+                term.innerHTML += "Result: Number Not found\n\n";
+            }
+            term.scrollTop = term.scrollHeight;
+            input.value = '';
+        }
+
+        /* 7. BUBBLE SORT LOGIC */
+        function runBubbleSort() {
+            const term = document.getElementById('bubbleTerminal');
+            term.innerHTML = "=== Executing Bubble Sort ===\n\n";
+            let sampleArr = [45, 12, 89, 3, 27, 6];
+            term.innerHTML += `Original Array: [${sampleArr.join(', ')}]\nSorting in progress...\n`;
+            
+            let n = sampleArr.length;
+            for(let i = 0; i < n - 1; i++) {
+                for(let j = 0; j < n - i - 1; j++) {
+                    if(sampleArr[j] > sampleArr[j+1]) {
+                        let temp = sampleArr[j];
+                        sampleArr[j] = sampleArr[j+1];
+                        sampleArr[j+1] = temp;
+                    }
+                }
+            }
+
+            term.innerHTML += `The array elements after sorting are: ${sampleArr.join(', ')}\n\n[Process exited with code 0]`;
+        }
+
+        /* 8. SELECTION SORT LOGIC */
+        function runSelectionSort() {
+            const term = document.getElementById('selectionTerminal');
+            term.innerHTML = "=== Executing Selection Sort ===\n\n";
+            let sampleArr = [64, 25, 12, 22, 11];
+            term.innerHTML += `Enter array size: 5\nEnter array elements: 64 25 12 22 11\nSorting array using selection sort...\n`;
+            
+            let n = sampleArr.length;
+            for (let i = 0; i < n; i++) {
+                for (let j = i + 1; j < n; j++) {
+                    if (sampleArr[i] > sampleArr[j]) {
+                        let temp = sampleArr[i];
+                        sampleArr[i] = sampleArr[j];
+                        sampleArr[j] = temp;
+                    }
+                }
+            }
+
+            term.innerHTML += `The sorted array is:\n${sampleArr.join(' ')}\n\n[getch() executed]\n[Process exited with code 0]`;
+        }
+
+        /* 9. FACTORIAL LOGIC */
+        let factorialActive = false;
+        function runFactorial() {
+            const term = document.getElementById('factorialTerminal');
+            term.innerHTML = "Enter a positive integer:\n";
+            document.getElementById('factorialInput').disabled = false;
+            document.getElementById('factorialSendBtn').disabled = false;
+            document.getElementById('factorialInput').focus();
+            factorialActive = true;
+        }
+
+        function sendFactorialInput() {
+            if(!factorialActive) return;
+            const input = document.getElementById('factorialInput');
+            const n = parseInt(input.value);
+            const term = document.getElementById('factorialTerminal');
+            if(isNaN(n)) return;
+
+            term.innerHTML += `> ${n}\n`;
+            if (n < 0) {
+                term.innerHTML += "Factorial is not defined for negative numbers.\n\n";
+            } else {
+                let fact = 1;
+                for (let i = 1; i <= n; i++) {
+                    fact = fact * i;
+                }
+                term.innerHTML += `The factorial of ${n} is: ${fact}\n\n`;
+            }
+            term.scrollTop = term.scrollHeight;
+            input.value = '';
+        }
+
+        /* FEEDBACK & RATING LOGIC */
+        let selectedRating = 5;
+        const FEEDBACK_KEY = 'portfolio_user_feedback';
+        let feedbackList = [];
+
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('#starContainer i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function loadFeedback() {
+            const stored = localStorage.getItem(FEEDBACK_KEY);
+            feedbackList = stored ? JSON.parse(stored) : [
+                { name: "Alex R.", rating: 5, comment: "Super interactive site! The dark cyber-pink theme looks amazing." }
+            ];
+            renderFeedback();
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            const name = document.getElementById('feedbackName').value.trim();
+            const comment = document.getElementById('feedbackComment').value.trim();
+            if (!name || !comment) return;
+
+            feedbackList.unshift({ name, rating: selectedRating, comment });
+            localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackList));
+            
+            document.getElementById('feedbackName').value = '';
+            document.getElementById('feedbackComment').value = '';
+            setRating(5);
+            renderFeedback();
+            alert("Thank you for your feedback!");
+        }
+
+        function renderFeedback() {
+            const container = document.getElementById('feedbackList');
+            container.innerHTML = '';
+            feedbackList.forEach(item => {
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHTML += i <= item.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
+                }
+                const div = document.createElement('div');
+                div.className = 'feedback-item';
+                div.innerHTML = `
+                    <div class="feedback-header">
+                        <span class="feedback-name">${item.name}</span>
+                        <span class="feedback-stars">${starsHTML}</span>
+                    </div>
+                    <div class="feedback-text">${item.comment}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        loadFeedback();
+    </script>
+</body>
+</html>
